@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -27,7 +28,7 @@ public class Pasaporte {
     @Column(name = "pasa_fecha_emision")
     private LocalDate fechaEmision;
 
-    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE}) //relacion 1 a 1, el pasaporte no puede existir sin una persona
+    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE}, fetch = FetchType.LAZY) //relacion 1 a 1, el pasaporte no puede existir sin una persona
     @JoinColumn(name = "pasa_id_persona") //creamos una columna con el pk de persona pero como fk de pasaporte
     private Persona persona;
 
@@ -65,7 +66,7 @@ public class Pasaporte {
 
     @Override
     public String toString() {
-        return "Pasaporte [id=" + id + ", numero=" + numero + ", fechaEmision=" + fechaEmision + ", persona=" + persona
+        return "Pasaporte [id=" + id + ", numero=" + numero + ", fechaEmision=" + fechaEmision
                 + "]";
     }
 

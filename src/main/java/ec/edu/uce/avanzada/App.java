@@ -28,13 +28,6 @@ public class App implements QuarkusApplication{
     @Override
     public int run(String... args) throws Exception {
 
-        //Persona sin pasaporte
-        Persona p0 = new Persona();
-        p0.setCedula("1763995705");
-        p0.setNombre("Jeryl Morales");
-        personaService.registrar(p0);
-
-        //Persona con pasaporte
         Persona p1 = new Persona();
         p1.setCedula("1789632144");
         p1.setNombre("Fernando Torres");
@@ -45,11 +38,9 @@ public class App implements QuarkusApplication{
         p2.setPersona(p1);
         this.pasaporteService.registrar(p2);
 
-        Optional<Persona> persona = this.personaService.buscarPorId(1);
-        persona.ifPresent(System.out::println);
-
-        Optional<Pasaporte> pasaporte = this.pasaporteService.buscar(1);
-        pasaporte.ifPresent(System.out::println);
+        Pasaporte pass = this.pasaporteService.buscar(1);
+        System.out.println(pass.getNumero());
+        System.out.println(pass.getFechaEmision());
 
         return 0;
     }

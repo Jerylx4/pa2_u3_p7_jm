@@ -19,7 +19,7 @@ public class PasaporteService {
         this.pasaporteRepository.create(pasaporte);
     }
 
-    public Optional<Pasaporte> buscar(Integer id){
+    public Pasaporte buscar(Integer id){
         return this.pasaporteRepository.read(id);
     }
 

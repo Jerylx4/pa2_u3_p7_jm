@@ -7,7 +7,7 @@ import ec.edu.uce.avanzada.domain.model.Pasaporte;
 public interface PasaporteRepository {
 
     void create (Pasaporte pasaporte);
-    Optional<Pasaporte> read(Integer id);
+    Pasaporte read(Integer id);
     void update (Pasaporte pasaporte);
     void delete(Integer id);
 

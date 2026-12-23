@@ -22,8 +22,8 @@ public class PasaporteRepositoryImpl implements PasaporteRepository{
     }
 
     @Override
-    public Optional<Pasaporte> read(Integer id) {
-        return Optional.ofNullable(this.em.find(Pasaporte.class, id));
+    public Pasaporte read(Integer id) {
+        return this.em.find(Pasaporte.class, id);
     }
 
     @Override
