@@ -1,6 +1,5 @@
 package ec.edu.uce.avanzada.domain.repository;
 
-import java.util.Optional;
 
 import ec.edu.uce.avanzada.domain.model.Pasaporte;
 
